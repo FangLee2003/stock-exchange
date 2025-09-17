@@ -1,0 +1,153 @@
+$dark: '#191F2C';
+$gray: '#323948';
+
+
+.order_table {
+  @apply w-full relative text-white;
+  thead {
+    @apply text-left text-[11px];
+    th {
+      @apply sticky px-3 top-0 bg-trade-primary;
+      z-index: 0;
+    }
+  }
+
+  tbody {
+    @apply bg-trade-secondary text-left text-[10px] ;
+  }
+
+  tr {
+    height: 32px !important;
+    @apply border-b-[4px] border-trade-primary last:border-0;
+  }
+
+  td {
+    @apply px-3;
+    .badge {
+      @apply bg-red-200 text-center rounded-sm text-[10px] block w-[30px];
+    }
+  }
+}
+
+.market_table {
+  table-layout: fixed;
+  @apply w-full;
+  thead {
+    @apply bg-trade-secondary text-left text-[11px] hidden;
+  }
+
+  tbody {
+    @apply bg-trade-secondary text-left text-[10px] overflow-auto;
+  }
+
+  tr {
+    height: 32px !important;
+    @apply border-b-[2px] border-trade-primary last:border-0;
+  }
+
+  td {
+    @apply text-center;
+    .badge {
+      @apply bg-red-200 text-center rounded-sm text-[10px] block w-[30px];
+    }
+  }
+}
+
+.asset-table {
+  @apply w-full relative;
+  thead {
+    @apply bg-trade-primary text-center text-[11px];
+    th {
+      @apply sticky px-3 top-0 bg-trade-primary;
+    }
+  }
+
+  tbody {
+    @apply bg-trade-secondary text-left text-[10px] overflow-auto;
+  }
+
+  tr {
+    height: 26px !important;
+    @apply border-b-[2px] border-trade-primary last:border-0;
+  }
+
+  td {
+  }
+
+  .market_table {
+    tr {
+      height: 34px !important;
+      @apply border-b-[2px] border-trade-primary last:border-0;
+    }
+  }
+}
+
+#go-trade {
+  @apply flex flex-col h-screen text-white;
+  header {
+    @apply flex h-[64px] w-full bg-trade-dark;
+    .left {
+      @apply md:w-[396px] flex h-full;
+    }
+
+    .right {
+      // ẩn header right ở đây
+      @apply flex w-[calc(100%-396px)];
+      .items {
+        @apply w-4/5 grid grid-cols-6 content-center h-full;
+      }
+    }
+  }
+
+  main {
+    @apply flex space-x-2 h-2/3;
+  }
+}
+
+
+.tv-lightweight-charts {
+  table {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+#selectAccount, #selectLanguage, #selectBar,#filterValue {
+  [class*="control"] {
+    background-color: transparent;
+    border-width: 0;
+  }
+
+  [class*="ValueContainer"] {
+    height: 100%;
+  }
+
+  [class*="singleValue"], [class*="indicatorContainer"],[class*="placeholder"]  {
+    color: white;
+    @apply truncate;
+  }
+}
+
+#transTranId {
+  [class*="control"] {
+  }
+
+  [class*="ValueContainer"] {
+    height: 100%;
+  }
+
+  [class*="singleValue"], [class*="indicatorContainer"],[class*="placeholder"]  {
+    @apply truncate text-left;
+  }
+}
+
+.private-notify {
+  svg {
+    color: white !important;
+  }
+}

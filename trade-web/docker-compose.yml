@@ -1,0 +1,15 @@
+version: '3'
+services:
+  trade-web:
+    build: ./
+    container_name: trade-web
+    environment:
+      - PORT=5000
+    ports:
+      - "5000:5000"
+    restart: always
+    networks:
+      - nw-all
+networks:
+  nw-all:
+    external: true

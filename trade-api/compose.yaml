@@ -1,0 +1,23 @@
+version: 1
+services:
+  trade-api:
+    build:
+      context: trade-api
+      dockerfile: Dockerfile
+      image: trade-api:latest
+      ports:
+        - 18080:8080
+      networks:
+        - spring-cloud-network
+  postgres:
+    image: 'postgresql://127.0.0.1:5432/tcmarket'
+    environment:
+      - 'POSTGRES_DB=tcmarket'
+      - 'POSTGRES_PASSWORD=tcmarket'
+      - 'POSTGRES_USER=@123456#'
+    ports:
+      - '5432'
+networks:
+  spring-cloud-network:
+    driver: bridge
+

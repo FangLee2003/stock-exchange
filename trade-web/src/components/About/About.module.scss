@@ -1,0 +1,31 @@
+.contact-us {
+  @apply w-full grid grid-cols-1 justify-items-center gap-4 my-4 text-dark;
+  @media (min-width: theme("screens.sm")) {
+    @apply grid-cols-2;
+  }
+  form {
+    @apply w-full flex flex-col gap-2 p-2;
+
+    label {
+      @apply truncate block text-sm font-medium leading-6 text-gray-900;
+    }
+    input {
+      @apply w-full py-2 px-4 border border-neutral-200 rounded focus-visible:outline-none;
+    }
+    textarea {
+      @apply mb-2 py-2 px-4 border border-neutral-200 rounded;
+    }
+    button {
+      @apply bg-primary text-white text-sm rounded my-2 p-2;
+    }
+  }
+}
+.review{
+  @apply text-dark;
+  .title{
+    @apply bg-accent font-bold text-white text-3xl p-2;
+  }
+  .sub-title{
+    @apply max-w-4xl mx-auto text-xs md:text-sm text-neutral-500 text-center;
+  }
+}

@@ -1,0 +1,38 @@
+server:
+  port: 8088
+spring:
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        ddl-auto: none
+        show-sql: true
+  #  application:
+  #    name: TRADE-API
+  datasource:
+    url: jdbc:postgresql://165.232.157.32:5432/postgres?currentSchema=tcmarket
+    username: "postgres"
+    password: "@123456#"
+redis:
+  host: redis-14118.c326.us-east-1-3.ec2.cloud.redislabs.com
+  port: 14118
+  username: default
+  password: fvMNReNIjMvC1X8dn3nmbM0BEbsCZz87
+  expire: 3650
+socket-trading-view:
+  host: "http://68.183.236.131:"
+  port: 5555
+logging:
+  file:
+   name: logs/TRADE-WEBSOCKET.log
+   max-size: 1MB
+   total-size-cap: 20MB
+   max-history: 30
+   clean-history-on-start: true
+  pattern:
+   rolling-file-name: TRADE-WEBSOCKET-%d{yyyy-MM-dd}.%i.log
+firebase:
+  databaseUrl: "https://tcmarket-dev-default-rtdb.asia-southeast1.firebasedatabase.app/"
+market:
+  url: http://68.183.236.131:5000/scan/market_data
+

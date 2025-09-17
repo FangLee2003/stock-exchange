@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+  --background-gradient: linear-gradient(220deg, rgba(44, 127, 158, 1) 0, rgba(28, 73, 102, 1) 47vw, rgba(8, 8, 34, 1) 100vw);
+}
+
+//@media (prefers-color-scheme: dark) {
+//  :root {
+//    --foreground-rgb: 255, 255, 255;
+//    --background-start-rgb: 0, 0, 0;
+//    --background-end-rgb: 0, 0, 0;
+//  }
+//}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+
+body {
+  min-width: 320px;
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+                  to bottom,
+                  transparent,
+                  rgb(var(--background-end-rgb))
+  ) rgb(var(--background-start-rgb));
+}
+
+
+/* width */
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: white;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #888;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+  width: 5px;
+}
+
+::-webkit-file-upload-button {
+  display: none;
+}
+
+.react-horizontal-scrolling-menu--wrapper {
+  @apply w-full;
+  //.react-horizontal-scrolling-menu--item {
+  //  @apply w-full;
+  //}
+
+  .react-horizontal-scrolling-menu--scroll-container {
+    @apply md:gap-8 overflow-hidden px-2 min-h-[400px];
+  }
+
+  .react-horizontal-scrolling-menu--arrow-right, .react-horizontal-scrolling-menu--arrow-left {
+    .arrow {
+      @apply cursor-pointer hover:bg-primary hover:text-white text-[30px] h-[60px] w-[60px] flex justify-center items-center border border-white rounded-lg mx-2;
+    }
+  }
+
+  .react-horizontal-scrolling-menu--inner-wrapper {
+    @apply flex items-center;
+  }
+}
+
+.react-tabs__tab-list {
+  @apply bg-transparent;
+  margin: 0 !important;
+  border-width: 0 !important;
+
+  li {
+    @apply border-0 align-middle rounded-t-md h-8 md:h-10 md:text-base;
+  }
+}
+
+.react-tabs__tab-panel {
+  @apply bg-white
+}
+
+.popup-center {
+  @apply z-10 fixed top-0 left-0 w-screen h-screen bg-white bg-opacity-50 flex items-center justify-center;
+}
+
+.table {
+  @apply border-collapse h-[300px] ;
+  thead {
+    @apply h-[40px] max_md:hidden;
+    th {
+      @apply border-b text-center;
+      span {
+        @apply font-medium;
+      }
+    }
+  }
+
+  tbody {
+    @apply text-sm;
+    tr {
+      @apply h-[40px] ;
+    }
+
+    td {
+      @apply border-b text-center;
+    }
+  }
+
+  .column {
+    @apply flex items-center space-x-2 justify-center;
+    label {
+      @apply text-black truncate;
+    }
+  }
+}
+.table-search-ib {
+  @apply table-customize;
+  height: 100% !important;
+  border: 0 !important;
+  box-shadow: none;
+}
+
+
+.table-customize ,  {
+  @apply md:border rounded-[10px] bg-white flex flex-col justify-between p-3 md:shadow;
+  height: auto !important;
+  min-height: 300px;
+
+  .img {
+    &--loading {
+      @apply bg-white h-full flex justify-center items-center;
+      img {
+        height: 250px;
+      }
+    }
+
+    &--empty {
+      @apply bg-white h-full flex justify-center items-center;
+      img {
+        height: 200px;
+      }
+    }
+  }
+
+  .table-footer {
+    @apply h-[50px] p-1 border-t flex items-center justify-end pr-4;
+  }
+}
+
+.badge {
+  @apply px-2 rounded-md h-full;
+}

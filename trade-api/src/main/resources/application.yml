@@ -1,0 +1,87 @@
+server:
+  port: 8080
+#  servlet:
+#    context-path: /trade-api
+spring:
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        ddl-auto: none
+        show-sql: true
+  application:
+    name: TRADE-API
+  datasource:
+    url: jdbc:postgresql://165.232.157.32:5432/postgres?currentSchema=tcmarket
+    username: "postgres"
+    password: "@123456#"
+    #    url: jdbc:postgresql://127.0.0.1:5432/postgres
+    #    username: "postgres"
+    #    password: "postgres"
+    hikari:
+      leakDetectionThreshold: 200000
+    #      maximum-pool-size: 10
+    #      idle-timeout: 30000
+    #      pool-name: MyHikariCP
+    dbcp2:
+      test-on-borrow: true
+      test-while-idle: true
+  mvc:
+    path-match:
+      matching-strategy: ant_path_matcher
+  mail:
+    host: smtp.gmail.com
+    username: techaha18@gmail.com
+    password: cijfinhftuwpuypx
+    port: 587
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            protocols: TLSv1.2
+            trust: "*"
+jwt:
+  secret-key: "KH%310Z4oK%db64X@&IuQ1fK!*cp1^RYOylGRR%HAa61gchWtj"
+admin:
+  email_reply: techaha18@gmail.com
+redis:
+  host: redis-14118.c326.us-east-1-3.ec2.cloud.redislabs.com
+  port: 14118
+  username: default
+  password: fvMNReNIjMvC1X8dn3nmbM0BEbsCZz87
+  expire: 3650
+logging:
+  file:
+    name: logs/TRADE-API.log
+    max-size: 10MB
+    total-size-cap: 200MB
+    max-history: 30
+    clean-history-on-start: true
+  pattern:
+    rolling-file-name: TRADE-API-%d{yyyy-MM-dd}.%i.log
+configuration:
+  configurationDateRequest: 30
+bank:
+  urlBase: https://acq-stating.msb.com.vn/v1/api/msb/acq-hub/payment-service/va-process/
+  mId: "011000000000202"
+  tId: R0000202
+  merchantName: TCMARKET
+  serviceCode: "968668"
+  referenceNumber: 1
+  name: AP PAYMENT
+  payType: 0
+  minAmount: 0
+  maxAmount: 0
+  equalAmount: 0
+  detail1: AP PAYMENT
+  detail2: AP PAYMENT
+  detail3: AP PAYMENT
+  email: techaha18@gmail.com
+  phone: "0342066662"
+  status: 1
+  bankName: Ngân hàng Thương mại cổ phần Hàng hải Việt Nam (MSB)
+  accountNumber: 968668216
+  bin: 970426

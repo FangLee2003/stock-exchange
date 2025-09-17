@@ -1,0 +1,15 @@
+.l-html {
+  @apply flex flex-col min-h-screen;
+  .l-header {
+    @apply w-full bg-white p-4 shadow max_md:fixed;
+    &__container {
+      @apply flex flex-wrap items-center justify-between;
+    }
+  }
+
+  .l-main {
+    @apply min-h-[calc(70vh-60px)] container px-1 mx-auto flex flex-col justify-center max_md:pt-20;
+  }
+}
+
+

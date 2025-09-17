@@ -1,0 +1,22 @@
+.form {
+  @apply w-full bg-white my-4 p-6 shadow rounded flex flex-col gap-4;
+
+  .title {
+    @apply text-2xl font-semibold;
+  }
+
+  .input-field {
+    @apply w-full p-2 border border-neutral-200 rounded;
+  }
+
+  .detail-columns {
+    @apply grid grid-cols-1 gap-2;
+    @media (min-width: theme("screens.md")) {
+      @apply grid-cols-2;
+    }
+  }
+
+  .question {
+    @apply text-lg font-semibold pb-2;
+  }
+}

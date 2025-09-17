@@ -1,0 +1,66 @@
+$bgImg: "bg-white";
+$bgFooter: "bg-white";
+$bgHeader: "bg-slate-50";
+$hoverRow: "bg-blue-200";
+$minHeight: "min-h-[50px]";
+.easy-table {
+  @apply sm:overflow-auto text-black;
+  .easy__column {
+    @media (min-width: theme("screens.sm")) {
+      @apply truncate flex items-center px-2 flex-1 justify-center font-light;
+    }
+    @apply hidden;
+  }
+
+  .easy__responsive {
+    @apply sm:hidden border-b p-2;
+    height: 80px;
+  }
+
+  .easy__actions {
+    @apply truncate flex items-center px-2 w-20 justify-center space-x-2;
+  }
+
+  .easy__header {
+    @apply #{$minHeight} border-t border-r border-l rounded-t-[10px];
+  }
+
+  .easy__footer {
+    @apply flex mt-4 justify-center w-full;
+  }
+
+  .easy-content {
+    @media (min-width: theme("screens.sm")) {
+      @apply relative overflow-auto px-5 border-r border-l border-b rounded-b-[10px] shadow-md ;
+    }
+    height: auto !important;
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &--container {
+      @media (min-width: theme("screens.sm")) {
+        @apply border-b first:border-t last:border-b-0;
+        height: 40px;
+      }
+      @apply w-full;
+    }
+
+    &__img {
+      &--loading {
+        @apply #{$bgImg} h-full flex justify-center items-center;
+
+        img {
+          height: 250px;
+        }
+      }
+
+      &--empty {
+        @apply #{$bgImg} h-full flex justify-center items-center;
+        img {
+          height: 250px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST='{"..\\\\components\\\\GoTrade\\\\Sections\\\\DynamicChart.tsx -> react-tradingview-embed":{"id":20709,"files":["static/chunks/709.da2ea6f285fbbe44.js"]}}';

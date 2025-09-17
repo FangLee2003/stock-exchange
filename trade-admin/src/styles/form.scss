@@ -1,0 +1,9 @@
+#userId {
+  @apply block w-full rounded-md border border-green-200 text-gray-900 shadow-sm placeholder:text-gray-500 focus:outline-green-400 text-sm sm:leading-6;
+
+  .mySelect__control {
+    height: 37px !important;
+    border-width: 0;
+    min-height: 30px !important;
+  }
+}

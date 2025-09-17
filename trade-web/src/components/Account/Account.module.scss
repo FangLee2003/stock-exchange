@@ -1,0 +1,91 @@
+.c-card-container {
+  @apply mb-5 max_md:w-full w-[385px] h-80 flex flex-col items-center justify-between p-4 pb-0 border border-white rounded text-white cursor-pointer hover:bg-dark rounded-xl;
+
+  &__row-header {
+    @apply w-full flex justify-between gap-2 mb-2;
+  }
+
+  &__row-detail {
+    @apply w-full flex justify-between border-b border-normal p-2;
+  }
+
+  &__badge {
+    @apply bg-accent py-1 px-2 rounded-full;
+  }
+
+  button {
+    @apply uppercase text-white bg-primary hover:bg-secondary rounded p-2 my-2;
+  }
+}
+
+.p-account-home {
+  @apply flex flex-col items-center bg-dark py-2 h-[bi-calculator(100%-300px)];
+  background: var(--background-gradient);
+}
+
+.p-account-detail {
+  @apply w-full max_xs:text-xs text-base md:text-xl max_md:pt-20;
+  background: var(--background-gradient);
+  &__container {
+    @apply w-full flex flex-col items-center gap-6 pt-10 pb-20 px-2 text-center text-white sm:container sm:mx-auto;
+    &--header{
+      @apply w-full flex justify-between;
+      label{
+        @apply bg-accent px-2 rounded-md h-full;
+      }
+      button {
+        @apply border border-neutral-200 p-1 sm:p-2 rounded-md uppercase;
+      }
+    }
+    &--info {
+      @apply w-full flex flex-col justify-center uppercase;
+      &-title {
+        @apply text-normal text-center ;
+      }
+      div {
+        @apply w-full inline-flex items-center justify-center;
+        hr {
+          @apply max_xs:w-[30px] w-2/3 h-[1px] my-8 bg-gray-200 border-0 rounded;
+        }
+        label {
+          @apply text-white px-4 w-full text-2xl lg:text-4xl;
+        }
+      }
+      &-price {
+        @apply text-white ;
+      }
+      &-account {
+        @apply text-normal ;
+      }
+    }
+    &--tool {
+      &-money {
+        @apply w-full flex justify-between text-white text-xl;
+        div {
+          @apply flex sm:flex-row flex-col items-start;
+          label {
+            @apply max_sm:text-sm;
+          }
+          div {
+            @apply max_sm:text-sm sm:before:content-[':_'];
+          }
+        }
+      }
+      &-detail {
+        @apply w-full grid grid-cols-2 md:grid-cols-4 justify-center uppercase ;
+        &-deposit {
+          @apply w-auto bg-secondary rounded-md p-2 mr-2 mb-2 md:mb-0;
+        }
+        &-withdraw {
+          @apply w-auto text-red-400 border border-red-400 rounded-md p-2 mr-2 mb-2 md:mb-0;
+        }
+        &-internal-transfer {
+          @apply w-auto text-primary border border-primary rounded-md p-2 mr-2 mb-2 md:mb-0 truncate;
+        }
+        &-go-trade {
+          @apply w-auto bg-primary rounded-md p-2 p-2 mr-2 mb-2 md:mb-0;
+        }
+      }
+    }
+  }
+}

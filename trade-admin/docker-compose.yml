@@ -1,0 +1,15 @@
+version: '3'
+services:
+  trade-admin:
+    build: ./
+    container_name: trade-admin
+    environment:
+      - PORT=6000
+    ports:
+      - "6000:6000"
+    restart: always
+    networks:
+      - nw-all
+networks:
+  nw-all:
+    external: true

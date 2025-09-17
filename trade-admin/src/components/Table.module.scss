@@ -1,0 +1,68 @@
+$bgImg: "bg-white";
+$bgFooter: "bg-white";
+$bgHeader: "bg-slate-50";
+$hoverRow: "bg-blue-200";
+$minHeight: "min-h-[50px]";
+.button {
+  @apply flex items-center justify-center w-auto float-left;
+  &--add {
+    @apply text-center text-white bg-secondary rounded p-2;
+  }
+
+  &--update {
+    @apply text-center text-white bg-primary rounded p-2;
+  }
+
+  &--reset {
+    @apply text-center text-accent bg-transparent border border-accent rounded;
+  }
+}
+
+.easy-table {
+  @apply rounded-[10px] shadow-sm overflow-auto text-black;
+  .easy__column {
+    @apply truncate flex items-center px-2 flex-1;
+  }
+
+  .easy__actions {
+    @apply truncate flex items-center px-2 w-20 justify-center space-x-2;
+  }
+
+  .easy__header {
+    @apply rounded cursor-pointer #{$bgHeader} #{$minHeight} border-b divide-x;
+  }
+
+  .easy__footer {
+    @apply #{$bgFooter} flex space-x-2 justify-end pr-10 items-center #{$minHeight} border-t w-full;
+  }
+
+  .easy-content {
+    @apply #{$bgHeader} relative overflow-auto;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &--container {
+      //[&_*]:hover:#{$hoverRow}
+      @apply border-b cursor-pointer odd:bg-white even:bg-slate-50 divide-x;
+    }
+
+    &__img {
+      &--loading {
+        @apply #{$bgImg} h-full flex justify-center items-center;
+
+        img {
+          height: 250px;
+        }
+      }
+
+      &--empty {
+        @apply #{$bgImg} h-full flex justify-center items-center;
+        img {
+          height: 250px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pagination-color: #0d6efd;
+  --pagination-hover-color: #ffffff;
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+  --background-gradient: linear-gradient(220deg, rgba(44, 127, 158, 1) 0, rgba(28, 73, 102, 1) 47vw, rgba(8, 8, 34, 1) 100vw);
+}
+
+//@media (prefers-color-scheme: dark) {
+//  :root {
+//    --foreground-rgb: 255, 255, 255;
+//    --background-start-rgb: 0, 0, 0;
+//    --background-end-rgb: 0, 0, 0;
+//  }
+//}
+
+
+body {
+  min-width: 320px;
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+                  to bottom,
+                  transparent,
+                  rgb(var(--background-end-rgb))
+  ) rgb(var(--background-start-rgb));
+}
+
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 4px;
+  background: gray;
+}
+
+::-webkit-scrollbar:hover {
+  height: 8px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+  border-radius: 10px;
+  background: #888;
+
+  &:hover {
+    background: #dc4747;
+  }
+}
+
+::-webkit-file-upload-button {
+  display: none;
+}
+
+.react-tabs__tab-list {
+  @apply bg-dark;
+  li {
+    @apply align-middle border border-white rounded-t-md h-8 md:h-10 md:text-base;
+  }
+}
+
+$bgImg: "bg-white";
+$bgFooter: "bg-white";
+$bgHeader: "bg-slate-50";
+$hoverRow: "bg-blue-200";
+$minHeight: "min-h-[50px]";
+
+.table-customer {
+  @apply border rounded-[10px] bg-white flex flex-col justify-between;
+  .img {
+    &--loading {
+      @apply #{$bgImg} h-full flex justify-center items-center;
+      img {
+        height: 250px;
+      }
+    }
+
+    &--empty {
+      @apply #{$bgImg} h-full flex justify-center items-center;
+      img {
+        height: 250px;
+      }
+    }
+  }
+
+  .table-footer {
+    @apply h-[50px] p-1 border-t flex items-center justify-end pr-4;
+  }
+}
+
+
+.table {
+  @apply h-[300px] border-collapse;
+  thead {
+    @apply bg-slate-50 h-[40px] sticky;
+    th {
+      @apply text-center border sticky px-3 top-0 z-10 bg-slate-50;
+    }
+  }
+
+  tbody {
+    tr {
+      @apply odd:bg-white even:bg-slate-50 h-[50px];
+    }
+
+    td {
+      @apply text-left border first:border-l-0 last:border-r-0 px-1;
+    }
+  }
+}
+
+.__react_modal_image__medium_img {
+  @apply h-1/2;
+}
+
+.tool-bar {
+  @apply p-2;
+}
+
+
+#react-modal-image-img {
+  height: 70vh !important;
+}
+
+.Toastify__toast {
+  overflow: visible !important;
+}

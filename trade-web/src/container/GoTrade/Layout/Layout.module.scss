@@ -1,0 +1,92 @@
+$dark: '#191F2C';
+$gray: '#323948';
+@mixin mobile-screen {
+  @media (max-width: theme("screens.md")) {
+    @content;
+  }
+}
+
+@mixin left {
+  @apply md:w-[396px] w-full ;
+}
+
+@mixin right {
+  @apply w-[calc(100%-396px)];
+  @include mobile-screen {
+    @apply hidden;
+  }
+}
+
+.l-html {
+  @apply flex flex-col h-screen w-full overflow-hidden;
+  .l-header {
+    @apply flex w-screen shadow h-[64px];
+    &--left {
+      @include left;
+      @apply flex justify-between items-center space-x-2 px-1 h-full bg-[#{$gray}] max_md:w-full;
+    }
+
+    &--right {
+      @include right;
+      @apply flex w-[calc(100%-396px)] bg-[#{$dark}] relative;
+      &-items {
+        @apply flex justify-between items-center px-2 w-full;
+        &-info {
+          @apply grid grid-cols-6 content-center h-full justify-around min-w-[650px] w-full  overflow-hidden absolute;
+          div {
+            @apply flex flex-col items-start justify-between;
+            label {
+              @apply text-xs text-gray-400;
+            }
+
+          }
+        }
+      }
+      &-menu {
+        @apply bg-trade-accent flex items-center justify-center h-full w-14 p-1 absolute right-2;
+        button {
+          @apply border p-2 rounded-md cursor-pointer;
+        }
+      }
+    }
+
+    &__img--logo {
+      @apply h-8;
+    }
+
+    &__button--select-account {
+      @apply w-3/5;
+    }
+  }
+
+  .l-main {
+    @apply flex h-full md:h-2/3 bg-[#{$dark}] overflow-hidden;
+    &--left {
+      @include left ;
+      @apply max_md:w-full;
+      &-asset {
+        @apply overflow-auto h-[500px];
+      }
+    }
+
+    &--container {
+      @apply bg-[#{dark}] text-white px-2 space-y-3;
+    }
+
+    &--right {
+      @include right;
+      @apply my-2 border border-[#{$gray}];
+    }
+  }
+
+  .l-footer {
+    @apply h-1/3 bg-[#191f2c] text-white px-2;
+  }
+}
+
+.price {
+  @apply text-xs text-secondary relative;
+  div {
+    @apply absolute top-[-5px] right-[-25px] text-[10px];
+  }
+}

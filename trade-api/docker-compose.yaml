@@ -1,0 +1,15 @@
+version: '3'
+services:
+  trade-api:
+    build: ./
+    container_name: trade-api
+    environment:
+      - PORT=8080
+    ports:
+      - "8080:8080"
+    restart: always
+    networks:
+      - nw-all
+networks:
+  nw-all:
+    external: true

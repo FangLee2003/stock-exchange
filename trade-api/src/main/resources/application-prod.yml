@@ -1,0 +1,55 @@
+server:
+  port: 8080
+#  servlet:
+#    context-path: /trade-api
+spring:
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        ddl-auto: none
+        show-sql: true
+  application:
+    name: TRADE-API
+  datasource:
+    url: jdbc:postgresql://143.198.102.253:5432/postgres
+    username: "postgres"
+    password: "@123456#"
+#    url: jdbc:postgresql://127.0.0.1:5432/postgres
+#    username: "postgres"
+#    password: "postgres"
+    hikari:
+      leakDetectionThreshold: 200000
+#      maximum-pool-size: 10
+#      idle-timeout: 30000
+#      pool-name: MyHikariCP
+    dbcp2:
+      test-on-borrow: true
+      test-while-idle: true
+  mvc:
+    path-match:
+      matching-strategy: ant_path_matcher
+  mail:
+    host: smtp.gmail.com
+    username: techaha18@gmail.com
+    password: cijfinhftuwpuypx
+    port: 587
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            protocols: TLSv1.2
+            trust: "*"
+logging:
+  level:
+    com:
+      zaxxer:
+        hikari: DEBUG
+jwt:
+  secret-key: "KH%310Z4oK%db64X@&IuQ1fK!*cp1^RYOylGRR%HAa61gchWtj"
+file:
+  service_account_key_path : C:\Users\de\Desktop\Tcmarket.co\2.Project\trade-api\src\main\resources\serviceAccountKey.json
+  download_url: "https://firebasestorage.googleapis.com/v0/b/tcmarket-dev.appspot.com/o/avatar/%s?alt=media&token=%s"
